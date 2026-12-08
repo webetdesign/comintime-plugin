@@ -1,6 +1,6 @@
 {
   "name": "comintime-mcp",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "description": "Planifiez, rédigez, programmez et analysez vos publications sur les réseaux sociaux avec votre stratégie éditoriale ComInTime.",
   "author": {
     "name": "Web et Design",
@@ -43,8 +43,8 @@
     ],
     "brandColor": "#0E1C32",
     "brandColorDark": "#009DDF",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/logo.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   },
   "extensions": {
     "com.openai": {
