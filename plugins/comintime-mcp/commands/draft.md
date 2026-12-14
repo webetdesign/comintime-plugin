@@ -15,7 +15,11 @@ lequel utiliser avant de continuer.
    les plus cohérents avec le brief, en listant les ids retenus. **Attends sa
    validation.**
 3. Rédige le texte final du post (titre + contenu + accroche courte) dans la
-   langue choisie, en respectant le brief.
+   langue choisie, en respectant le brief. Lis la `signature` du support retenu :
+   si elle n'est pas vide, termine `content` par cette signature recopiée à
+   l'identique (caractère pour caractère, retours à la ligne inclus), séparée du
+   texte par une ligne vide ; ne la modifie, traduis, reformule ni raccourcis
+   jamais, sans doublon, et compte-la dans `postSize`. Signature vide : n'ajoute rien.
 4. Appelle `mcp__plugin_comintime-mcp_comintime__create-post` avec le contenu rédigé et les ids validés.
    Ne renseigne PAS de date de publication et n'appelle jamais `publish-post` :
    cette commande produit un brouillon.

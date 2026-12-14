@@ -66,11 +66,25 @@ Avant de rédiger ou de retoucher un texte, identifier le support retenu dans `g
 |---|---|
 | `do` | Appliquer chaque consigne pertinente : vocabulaire, structure, angle, éléments attendus. Ne pas inventer un fait pour satisfaire une consigne. |
 | `dont` | Écarter les formulations, promesses, sujets ou procédés interdits. Ne pas les réintroduire dans l’accroche, les hashtags, la signature ou l’appel à l’action. |
-| `postSize` | Respecter la taille et l’unité indiquées. Pour une borne numérique, mesurer le texte final, signature et hashtags inclus sauf périmètre explicitement différent. Une indication qualitative (« court ») n’autorise pas à inventer une limite chiffrée. |
+| `postSize` | Respecter la taille et l’unité indiquées. Pour une borne numérique, mesurer le texte final, signature (ajoutée en fin de contenu) et hashtags inclus sauf périmètre explicitement différent. Une indication qualitative (« court ») n’autorise pas à inventer une limite chiffrée. |
 | `tones` | Conserver les tons configurés, y compris lors d’une demande de reformulation plus attractive. |
 | `tvDistinction` | `TU` signifie tutoiement ; `VOS` signifie vouvoiement. Appliquer ce choix aux adresses au lecteur et aux appels à l’action. |
 | `personalPronoun` | Respecter le pronom configuré. « Je », « Nous » ou « On » déterminent la voix de l’émetteur ; ils ne déterminent pas le tutoiement/vouvoiement de l’audience. Les valeurs « Tu » ou « Vous » existent aussi : les interpréter avec `tvDistinction` et les autres consignes, sans inventer une voix de marque. |
-| `signature` | Inclure la signature configurée dans le texte final, sans doublon, sauf condition d’application définie dans la configuration ou dérogation explicite de l’utilisateur. La préserver lors des retouches et l’intégrer à la vérification de longueur ; ne pas la supprimer silencieusement pour raccourcir le post. |
+| `signature` | Terminer `content` par la signature du support, recopiée à l’identique, selon la règle impérative « Signature après le contenu » ci-dessous. |
+
+### Signature après le contenu (règle impérative)
+
+À chaque `create-post` et à chaque `update-post` qui envoie `content` :
+
+1. Après avoir choisi le support, lire son champ `signature` (`get-post-context` › supports, ou `list-supports`).
+2. Si `signature` n’est pas vide, terminer `content` par cette signature, recopiée À L’IDENTIQUE (caractère pour caractère, retours à la ligne inclus) et séparée du texte par une ligne vide.
+3. Ne jamais modifier, traduire, reformuler, résumer ni raccourcir la signature.
+4. Ne pas la dupliquer si elle figure déjà en fin de contenu.
+5. La conserver lors des retouches et reformulations ; lors d’un changement de média, remplacer l’ancienne signature par celle du NOUVEAU support.
+6. L’inclure dans le calcul de `postSize` ; ne jamais la supprimer pour raccourcir le post.
+7. `signature` `null` ou vide : ne rien ajouter. Post sans support : ne pas inventer de signature.
+
+Aucune condition d’application n’existe dans la configuration : la seule dérogation est une demande explicite de l’utilisateur pour le texte concerné.
 
 Ces règles éditoriales sont des contraintes de composition, pas de simples critères de classement comme les priorités et quotas. Une demande vague telle que « rends-le plus percutant » ne constitue pas une dérogation aux `dont`, au ton, à la taille ou aux pronoms.
 
@@ -80,7 +94,7 @@ Un champ vide n’impose aucune règle. Un champ absent de la réponse n’est p
 
 ### Vérification avant livraison
 
-Relire la version finale contre les `do` et `dont`, la taille, le ton, l’adresse au lecteur, le pronom et la signature. Corriger les écarts avant de présenter le texte ou de l’envoyer à `create-post` / `update-post`. Cette vérification porte aussi sur les retouches, raccourcissements et adaptations à un autre média ; elle ne nécessite pas d’afficher une checklist à l’utilisateur.
+Relire la version finale contre les `do` et `dont`, la taille, le ton, l’adresse au lecteur, le pronom et la présence de la signature du support en fin de `content`, recopiée à l’identique. Corriger les écarts avant de présenter le texte ou de l’envoyer à `create-post` / `update-post`. Cette vérification porte aussi sur les retouches, raccourcissements et adaptations à un autre média ; elle ne nécessite pas d’afficher une checklist à l’utilisateur.
 
 Respecter le périmètre de l’édition : si la demande porte uniquement sur une date, un statut ou l’enregistrement mot pour mot d’un texte, ne pas réécrire le contenu silencieusement. Signaler un écart éditorial pertinent sans transformer cette action en refonte du texte. La relecture du LLM ne remplace pas les contrôles techniques de publication et n’est pas une validation automatique du serveur.
 

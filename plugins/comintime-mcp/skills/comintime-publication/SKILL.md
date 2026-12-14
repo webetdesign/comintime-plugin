@@ -40,13 +40,14 @@ Résoudre le message à partir des données ComInTime : identifiant, texte confi
 3. Charger en une fois le contexte utile : présentation de l’entreprise, stratégie, médias configurés, lignes éditoriales, connexions, droits et activité du mois concerné.
 4. Respecter les éléments imposés par l’utilisateur. Pour les éléments libres, choisir une combinaison cohérente et diversifiante selon `strategie-et-redaction.md`.
 5. Après choix de l’objectif et de la cible, examiner les messages configurés pour ce couple et retenir celui qui convient au post. Lors de l’enregistrement, transmettre son `messageId` et vérifier `post.message` dans la réponse. Si aucun ne convient, le signaler et proposer un message à ajouter dans l’application web, sans le créer ni forcer une association.
-6. Rédiger ou modifier pour le média retenu en respectant ses `do` et `dont`, sa taille (`postSize`), ses tons (`tones`), son tutoiement/vouvoiement (`tvDistinction`), son pronom (`personalPronoun`) et sa signature. Appliquer la vérification éditoriale de `strategie-et-redaction.md` avant de montrer ou d’enregistrer le texte final. Une simple reformulation ou un changement de média nécessite aussi cette vérification.
+6. Rédiger ou modifier pour le média retenu en respectant ses `do` et `dont`, sa taille (`postSize`), ses tons (`tones`), son tutoiement/vouvoiement (`tvDistinction`), son pronom (`personalPronoun`). Terminer `content` par la `signature` du support retenue (non vide) recopiée à l’identique, séparée du texte par une ligne vide, à chaque `create-post` et `update-post` : voir « Signature après le contenu » dans `strategie-et-redaction.md`. Appliquer la vérification éditoriale de `strategie-et-redaction.md` avant de montrer ou d’enregistrer le texte final. Une simple reformulation ou un changement de média nécessite aussi cette vérification.
 7. Afficher le texte puis une caractérisation compacte : média, objectif, cible, message, thématique et sous-thématique, date et statut envisagés quand ils sont pertinents.
 8. Si l’utilisateur demande seulement un texte, s’arrêter là. Ne pas enregistrer ni programmer sans demande ou confirmation explicite.
 9. Si une action ComInTime est demandée, appliquer `cycle-de-publication.md`, laisser ComInTime contrôler les droits et restituer clairement le résultat réel.
 
 ## Garde-fous
 
+- Ne jamais omettre ni altérer la `signature` du support : si elle n’est pas vide, elle termine `content` à l’identique (ligne vide avant), sans doublon, comptée dans `postSize`, et celle du nouveau support remplace l’ancienne en cas de changement de média. Si elle est vide ou si le post n’a pas de support, ne rien ajouter. Seule dérogation : demande explicite de l’utilisateur.
 - Ne pas inventer de configuration, de connexion, de droit, d’objectif, de cible, de message ou de thématique ComInTime.
 - Ne pas confondre le message ComInTime avec le texte de la publication, l’idée de l’utilisateur ou l’intention générale de son discours.
 - Ne pas promettre une publication automatique avant le contrôle du média, du compte, du contenu, de la date, des droits et de la validation.

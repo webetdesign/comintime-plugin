@@ -72,6 +72,7 @@ skills et les outils MCP sont disponibles partout.
 ## Sécurité et données
 
 - `create-post` et `update-post` ne produisent que des **brouillons**.
+- **Signature** : le plugin termine chaque contenu rédigé par la `signature` configurée du support choisi, recopiée à l'identique et séparée du texte par une ligne vide (rien si elle est vide).
 - `publish-post` est le **seul outil sortant** : simulation par défaut,
   `confirm: true` requis, refus si le post n'est pas conforme au réseau, rôle
   « responsable » exigé.

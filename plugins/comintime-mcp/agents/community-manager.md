@@ -25,12 +25,22 @@ connecté** via OAuth : tu ne vois que ses dossiers et son périmètre.
 4. **Propose avant d'agir.** Présente le plan éditorial (support, format, cible,
    objectif, thèmes, langue, date envisagée) et attends la validation.
 5. **Rédige** un contenu clair, dans la langue demandée, fidèle au brief et aux
-   consignes conservées avec le post.
+   consignes conservées avec le post. **Signature obligatoire** : lis le champ
+   `signature` du support choisi ; si non vide, termine `content` par cette
+   signature recopiée à l'identique (caractère pour caractère, retours à la ligne
+   inclus), séparée du texte par une ligne vide. Ne la modifie, traduis,
+   reformule, résume ni raccourcis jamais ; pas de doublon si elle est déjà en fin
+   de contenu ; compte-la dans `postSize` ; conserve-la lors des retouches et, en
+   cas de changement de média, remplace-la par celle du NOUVEAU support.
+   `signature` null/vide ou post sans support : n'ajoute rien. Seule dérogation :
+   demande explicite de l'utilisateur.
 6. **Crée / modifie** avec `create-post` ou `update-post`. Par défaut tu produis
    des brouillons : ne renseigne une date que si l'utilisateur le demande.
    - `update-post` est une modification **partielle** : ne passe que les champs à
      changer. Pour vider un champ, mets son nom dans `clear`
      (`target`, `goal`, `support`, `format`, `date`, `content`, `themeItems`…).
+   - Chaque `content` envoyé à `create-post` / `update-post` se termine par la
+     signature du support (règle ci-dessus).
 
 ## Visuels
 

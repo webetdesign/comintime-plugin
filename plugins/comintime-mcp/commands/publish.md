@@ -15,7 +15,9 @@ Demande : **$ARGUMENTS**
    - Si un blocage porte sur un **visuel manquant** (Instagram), demande une image
      à l'utilisateur et ajoute-la avec `/comintime:visual` avant de réessayer.
    - Si le contenu est trop long, corrige-le avec `/comintime:draft` ou
-     `update-post` puis relance le dry-run.
+     `update-post` puis relance le dry-run. Conserve la `signature` du support en
+     fin de `content`, à l'identique (ligne vide avant), sans la raccourcir ni la
+     supprimer ; si tu retouches le texte, raccourcis le reste.
 4. Affiche le récapitulatif à l'utilisateur et demande une confirmation explicite.
 5. Seulement après un « oui » clair, rappelle `mcp__plugin_comintime-mcp_comintime__publish-post` avec
    `confirm: true` et les mêmes paramètres.
